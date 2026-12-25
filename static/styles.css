@@ -168,6 +168,8 @@
   color: var(--header-text-2);
   white-space: nowrap;
 }
+/* Nome curto da fonte: só aparece no celular (bloco no fim do arquivo) */
+.source__short { display: none; }
 @media (max-width: 1240px) {
   .brandbar { flex-wrap: wrap; row-gap: 16px; }
   .brandbar__sources { margin-left: 0; width: 100%; justify-content: flex-start; flex-wrap: wrap; }
@@ -859,4 +861,288 @@ table.inv td.mono {
 .st-key-inventory_card [data-testid="stMarkdownContainer"] > div,
 .st-key-card_history [data-testid="stMarkdownContainer"] p {
   margin: 0;
+}
+
+/* ============ CELULAR (até 640px) ============ */
+/* Tudo o que é específico do celular vive neste bloco, no fim do arquivo:
+   acima de 640px (onde o Streamlit também deixa de empilhar as colunas)
+   nenhuma destas regras existe, e o layout do desktop não muda. */
+@media (max-width: 640px) {
+  .block-container {
+    padding: 2.25rem 12px 1.5rem !important;
+  }
+  .block-container > div > [data-testid="stVerticalBlock"],
+  .block-container > [data-testid="stVerticalBlock"] {
+    gap: 12px;
+    position: relative; /* âncora do botão Atualizar */
+  }
+
+  /* Menu do Streamlit centrado na faixa livre acima do cabeçalho */
+  [data-testid="stToolbar"] { top: -0.35rem; }
+
+  /* --- Cabeçalho: marca numa linha, uma linha por fonte de dados --- */
+  .brandbar {
+    padding: 14px;
+    gap: 12px;
+  }
+  .brandbar__brand { gap: 10px; width: 100%; }
+  .brandbar__mark { height: 34px; }
+  .brandbar__wordmark { height: 14px; }
+  .brandbar__divider,
+  .brandbar__subtitle { display: none; }
+  .brandbar__title { font-size: 20px; }
+  .brandbar__sources { flex-direction: column; gap: 6px; }
+  .source { gap: 8px; }
+  .source__text {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .source__name { font-size: 13px; line-height: 1.4; }
+  /* Quebra linha quando o par nome + detalhe não cabe (fonte indisponível) */
+  .source__detail {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: right;
+  }
+  /* "Operacional" fica só no ponto verde (e no leitor de tela);
+     "Indisponível" continua escrito. */
+  .source__short {
+    display: block;
+    order: -1;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .source__name:has(+ .source__short) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Atualizar sobe para o canto do cabeçalho, ao lado da marca. O topo é o
+     do cabeçalho: um gap (12px, após o bloco de estilos) + respiro. */
+  [data-testid="stLayoutWrapper"]:has(> .st-key-refresh_row) {
+    position: absolute;
+    top: 25px;
+    right: 14px;
+    width: auto !important;
+    z-index: 2;
+  }
+  .st-key-refresh button {
+    background: transparent !important;
+    border-color: var(--header-divider) !important;
+    color: var(--header-text) !important;
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+  }
+
+  /* --- Adoção --- */
+  .overview { gap: 12px; }
+  .adoption { padding: 16px; gap: 14px; }
+  .adoption__main { flex-direction: column; gap: 12px; }
+  .adoption__value { font-size: 84px; }
+  .adoption__detail { font-size: 15px; }
+  .adoption__legend { gap: 6px 16px; }
+  .adoption__never { margin-left: 0; }
+
+  /* --- Indicadores: três blocos lado a lado, número em cima --- */
+  .indicators {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .indicator {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+  }
+  .indicator__text { flex: none; }
+  .indicator__label { font-size: 13px; line-height: 1.25; }
+  .indicator__desc { display: none; }
+  .indicator__value { font-size: 34px; }
+
+  /* --- Histórico e distribuição --- */
+  .card__head { flex-direction: column; gap: 2px; }
+  .card__meta { text-align: left; }
+  .st-key-card_history { padding: 14px 14px 4px; min-height: 0; }
+  .dist { padding: 14px; min-height: 0; }
+  .dist__grid {
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  /* --- Inventário: barra de filtros ---
+     1ª linha: título, versão e tela cheia; 2ª: busca; 3ª: status. */
+  .st-key-inventory_card > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"],
+  .st-key-inventory_card > [data-testid="stHorizontalBlock"] {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:nth-child(1) {
+    order: 1;
+    margin-right: 0;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-version_filter) {
+    order: 2;
+    flex: 1 1 0 !important;
+    max-width: none;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-inventory_fullscreen) {
+    order: 3;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-search) {
+    order: 4;
+    flex: 1 1 100% !important;
+    max-width: none;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-status_filter) {
+    order: 5;
+    flex: 1 1 100% !important;
+  }
+  /* 16px: abaixo disso o iOS dá zoom na página ao focar o campo */
+  .st-key-inventory_card [data-testid="stTextInput"] input,
+  .st-key-inventory_card [data-testid="stSelectbox"] input,
+  .st-key-inventory_card [data-testid="stSelectbox"] [data-baseweb="select"] {
+    font-size: 16px !important;
+  }
+  /* Tela cheia só com o ícone; o rótulo segue para o leitor de tela */
+  .st-key-inventory_fullscreen button {
+    min-height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+  }
+  .st-key-inventory_fullscreen button [data-testid="stMarkdownContainer"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Status: desliza de lado; o esmaecido à direita indica que há mais */
+  .st-key-status_filter [role="radiogroup"] {
+    scrollbar-width: none;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .st-key-status_filter button {
+    min-height: 38px !important;
+    flex: none !important;
+  }
+
+  /* --- Inventário: cada validador em duas linhas, sem rolagem lateral ---
+     Veículo   | Build atual | Status
+     Validador | Último ping | Atividade
+     O cabeçalho usa a mesma grade, então os rótulos continuam valendo. */
+  .inv__scroll {
+    max-height: 70vh;
+    max-height: 70dvh;
+    overflow-x: hidden;
+  }
+  table.inv,
+  table.inv thead,
+  table.inv tbody { display: block; }
+  table.inv tr {
+    display: grid;
+    grid-template-columns: 78px 76px minmax(0, 1fr);
+    gap: 3px 10px;
+    align-items: baseline;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+  }
+  table.inv tbody tr:first-child { border-top: 0; }
+  table.inv thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface);
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  table.inv thead tr { border-top: 0; padding: 8px 14px; gap: 0 10px; }
+  table.inv thead th {
+    position: static;
+    box-shadow: none;
+    font-size: 12px;
+  }
+  table.inv thead th,
+  table.inv td,
+  table.inv th:first-child,
+  table.inv td:first-child,
+  table.inv th:last-child,
+  table.inv td:last-child {
+    padding: 0;
+    border: 0;
+  }
+  table.inv tbody tr:hover td { background: transparent; }
+  table.inv tr > :nth-child(1) { grid-area: 1 / 1; } /* veículo */
+  table.inv tr > :nth-child(2) { grid-area: 2 / 1; } /* validador */
+  table.inv tr > :nth-child(3) { grid-area: 1 / 2; } /* build atual */
+  table.inv tr > :nth-child(4) { grid-area: 2 / 2; } /* último ping */
+  table.inv tr > :nth-child(5) { grid-area: 2 / 3; } /* atividade */
+  table.inv tr > :nth-child(6) { grid-area: 1 / 3; white-space: normal; } /* status */
+  table.inv td:nth-child(1) { font-size: 16px; }
+  table.inv td:nth-child(2),
+  table.inv td:nth-child(4) { font-size: 13px; color: var(--caption); }
+  table.inv td:nth-child(6) { font-size: 13px; }
+  /* Status longo ("Piloto · Crédito/débito · Offline há 9 dias") quebra linha */
+  .status { display: inline; }
+  .status__dot { display: inline-block; margin-right: 7px; vertical-align: 1px; }
+  .status__note,
+  .status__flag { display: inline-block; margin-left: 4px; } /* o "·" desce junto */
+  /* Em telas de ~320px as datas descem juntas para a linha de baixo */
+  table.inv thead th:nth-child(5) { white-space: normal; }
+  .inv__days {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 11px;
+    margin-left: 2px;
+    word-spacing: -4px;
+  }
+
+  .inv__foot { padding: 12px 14px; gap: 6px 16px; font-size: 12px; }
+  .inv__source { margin-left: 0; font-size: 11px; }
+
+  /* --- Tela cheia: folha na largura toda, abaixo da faixa do menu ⋮ --- */
+  [data-testid="stDialog"] {
+    padding: 48px 0 0 !important;
+  }
+  [data-testid="stDialog"] > div,
+  [data-testid="stDialog"] [role="dialog"] {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    height: calc(100vh - 48px) !important;
+    height: calc(100dvh - 48px) !important;
+    max-height: none !important;
+  }
+  [data-testid="stDialog"] [role="dialog"] {
+    border-width: 1px 0 0 !important;
+    border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
+  }
+  /* A linha da tabela já tem o próprio respiro lateral */
+  [data-testid="stDialog"] [role="dialog"] > div:last-child {
+    padding: 0 !important;
+  }
+}
+
+/* Celular estreito: "Versão: V.2.21.90" não cabe ao lado do título e da tela
+   cheia, então o filtro de versão ganha a própria linha. */
+@media (max-width: 380px) {
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-version_filter) {
+    order: 4;
+    flex: 1 1 100% !important;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-inventory_fullscreen) {
+    margin-left: auto;
+  }
 }
