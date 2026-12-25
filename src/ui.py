@@ -298,7 +298,10 @@ def render_header(sources: Optional[List[SourceStatus]] = None) -> None:
         for s in sources:
             if s.ok:
                 tone, state = "ok", "Operacional"
+                # Só no celular (CSS): nome sem o estado, que o ponto verde já diz.
+                short = f'<span class="source__short" aria-hidden="true">{_esc(s.name)}</span>'
             else:
+                short = ""
                 tone = "critical" if s.critical else "warning"
                 state = "Indisponível"
             items.append(
@@ -306,6 +309,7 @@ def render_header(sources: Optional[List[SourceStatus]] = None) -> None:
                 f'<span class="source__dot source__dot--{tone}"></span>'
                 '<div class="source__text">'
                 f'<span class="source__name">{_esc(s.name)} · {state}</span>'
+                f"{short}"
                 f'<span class="source__detail">{_esc(s.detail)}</span>'
                 "</div></div>"
             )

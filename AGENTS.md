@@ -62,6 +62,10 @@ Fluxo em camadas, uma responsabilidade por módulo — manter a separação:
   Cores de versão por papel em `version_colors` (alvo/piloto/anterior/antigas).
 - `static/styles.css` — todo o estilo custom (classes BEM: `brandbar__title`,
   `card__title`, `inv__foot`...). Preferir CSS aqui a inline no Python.
+  O layout de celular vive inteiro no bloco `@media (max-width: 640px)` no fim
+  do arquivo: ajuste mobile entra ali, sem tocar nas regras do desktop. A
+  tabela do inventário é posicionada por ordem de coluna (`:nth-child`) — ao
+  mudar as colunas em `render_inventory_table`, atualizar a grade.
 - `.streamlit/` — `config.toml` (tema escuro padrão + `[theme.light]` /
   `[theme.dark]` com os tokens do Monitoramento de Frota) e
   `secrets.toml.example` (templates das seções `[gcp_service_account]`,

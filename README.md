@@ -82,6 +82,15 @@ A página segue a moldura do Monitoramento de Frota, de cima para baixo:
 
 ## Changelog
 
+### [2026-12-25] — Layout para celular
+
+Mudança **somente de apresentação** (`static/styles.css`, `src/ui.py`), restrita a telas de até 640px. Acima disso o layout é o mesmo de antes. Nenhuma mudança de dados, métricas ou status.
+
+- **Cabeçalho:** a marca e o botão "Atualizar" dividem a primeira linha e cada fonte de dados ocupa uma linha. "Operacional" fica só no ponto verde; "Indisponível" continua escrito. O subtítulo some.
+- **Indicadores:** três blocos lado a lado, com o número em cima e sem a descrição.
+- **Distribuição:** colunas numéricas na largura do conteúdo, para a barra ter espaço.
+- **Inventário:** cada validador ocupa duas linhas (veículo, build e status; serial, último ping e atividade), sem rolagem lateral. O cabeçalho fixo usa a mesma grade. A barra de filtros foi reordenada, o filtro de status desliza de lado e "Tela cheia" vira só o ícone.
+
 ### [2026-11-13] — Detecção de troca no mesmo dia
 
 - A consulta traz o horário do último ping por dia, veículo, serial e versão. A janela de três dias e a frequência de consulta continuam iguais.
