@@ -901,7 +901,13 @@ table.inv td.mono {
     gap: 10px;
   }
   .source__name { font-size: 13px; line-height: 1.4; }
-  .source__detail { font-size: 12px; line-height: 1.4; }
+  /* Quebra linha quando o par nome + detalhe não cabe (fonte indisponível) */
+  .source__detail {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: right;
+  }
   /* "Operacional" fica só no ponto verde (e no leitor de tela);
      "Indisponível" continua escrito. */
   .source__short {
@@ -1093,7 +1099,15 @@ table.inv td.mono {
   .status__dot { display: inline-block; margin-right: 7px; vertical-align: 1px; }
   .status__note,
   .status__flag { display: inline-block; margin-left: 4px; } /* o "·" desce junto */
-  .inv__days { font-size: 11px; margin-left: 2px; word-spacing: -4px; }
+  /* Em telas de ~320px as datas descem juntas para a linha de baixo */
+  table.inv thead th:nth-child(5) { white-space: normal; }
+  .inv__days {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 11px;
+    margin-left: 2px;
+    word-spacing: -4px;
+  }
 
   .inv__foot { padding: 12px 14px; gap: 6px 16px; font-size: 12px; }
   .inv__source { margin-left: 0; font-size: 11px; }
@@ -1118,5 +1132,17 @@ table.inv td.mono {
   /* A linha da tabela já tem o próprio respiro lateral */
   [data-testid="stDialog"] [role="dialog"] > div:last-child {
     padding: 0 !important;
+  }
+}
+
+/* Celular estreito: "Versão: V.2.21.90" não cabe ao lado do título e da tela
+   cheia, então o filtro de versão ganha a própria linha. */
+@media (max-width: 380px) {
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-version_filter) {
+    order: 4;
+    flex: 1 1 100% !important;
+  }
+  .st-key-inventory_card [data-testid="stColumn"]:has(.st-key-inventory_fullscreen) {
+    margin-left: auto;
   }
 }
